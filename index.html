@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- 只准連 GitHub API；不載入任何外部字型、程式、圖片 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111418">
+<title>三家額度</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b>三家額度</b>
+  <span class="sp"></span>
+  <button class="btn" id="refresh" type="button" aria-label="重新整理">↻</button>
+  <button class="btn" id="settings" type="button" aria-label="設定">⚙</button>
+</header>
+
+<div class="status" id="status" role="status">讀取中…</div>
+
+<main id="cards"></main>
+
+<section class="setup" id="setup" hidden>
+  <h2>第一次使用</h2>
+  <p>請用電腦產生的連結開啟這頁（網址 <code>#g=</code> 後面那串），或把 Gist ID 貼在下面。ID 只存在這支手機的瀏覽器裡，不會上傳。</p>
+  <label for="gid">Gist ID</label>
+  <input id="gid" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="32 碼英數字">
+  <div class="row">
+    <button id="save" type="button">儲存</button>
+    <button id="forget" type="button" class="ghost">清除已存的 ID</button>
+  </div>
+  <p class="hint" id="setupMsg"></p>
+</section>
+
+<footer class="foot" id="foot"></footer>
+<script src="app.js"></script>
+</body>
+</html>
