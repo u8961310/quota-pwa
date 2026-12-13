@@ -43,8 +43,8 @@ def literals():
     login = run(["gh", "api", "user", "--jq", ".login"])
     if login:
         out.append(("GitHub 帳號", login))
-    email = run(["git", "config", "user.email"])
-    if email:
+    email = run(["git", "config", "--global", "user.email"])  # 本 repo 用 noreply，真實信箱在全域設定
+    if email and not email.endswith("@users.noreply.github.com"):
         out.append(("Email", email))
     return out
 
@@ -67,6 +67,10 @@ def read(name, staged):
 
 def main():
     scan_all = "--all" in sys.argv
+    # commit 的作者信箱也會公開：只准用 GitHub noreply
+    if not run(["git", "config", "user.email"]).endswith("@users.noreply.github.com"):
+        print("擋下：這個 repo 的 git user.email 不是 GitHub noreply 信箱（公開 repo 會露出 Email）", file=sys.stderr)
+        return 1
     lits = literals()
     hits = []
     for name in files(scan_all):
