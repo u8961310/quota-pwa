@@ -1,6 +1,6 @@
 // 只快取畫面檔案；額度資料（api.github.com）一律不經過快取。
 // 畫面檔案走「先上網、失敗才用快取」，改版後重新整理就能拿到新的。
-const CACHE = "quota-pwa-v1";
+const CACHE = "quota-pwa-v2";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
 
